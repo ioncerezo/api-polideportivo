@@ -1,0 +1,16 @@
+id,nombre,tipoDeActividad,complejo,profesor,diasDeLaSemana,horaInicio,plazas,minutosDuracion
+1,"Yoga Matinal",Relajación,"Sala Multiusos","Ane Etxeberria","Lunes, Miércoles, Viernes",08:00,60,20
+2,Spinning,Cardio,Gimnasio,"Iker Aguirre","Martes, Jueves",18:00,45,25
+3,"Pilates Suelo",Mente-Cuerpo,"Sala Multiusos","Ane Etxeberria","Lunes, Martes",16:00,60,15
+4,Aquagym,Agua,Piscina,"Gorka Goikoetxea","Martes, Jueves, Sábado",11:00,45,30
+5,"Zumba Fitness",Cardio,"Cancha Exterior","Iker Aguirre","Viernes, Sábado",19:00,60,25
+6,CrossFit,Fuerza,Gimnasio,"Ane Etxeberria","Lunes, Miércoles, Viernes",17:00,60,15
+7,Meditación,Relajación,"Sala Multiusos","Ane Etxeberria",Domingo,09:00,90,10
+8,"Boxeo Fit",Mixto,"Cancha Interior","Ane Etxeberria","Martes, Jueves",20:00,60,20
+9,TRX,Fuerza,Gimnasio,"Ane Etxeberria","Lunes, Miércoles",19:00,45,15
+10,"Step Coreográfico",Cardio,"Cancha Exterior","Nerea Larrañaga",Sábado,11:00,60,20
+11,HIIT,Cardio,Gimnasio,"Nerea Larrañaga","Martes, Jueves",09:00,45,20
+12,Estiramientos,Relajación,"Sala Multiusos","Iker Aguirre",Viernes,16:00,60,15
+13,"Tai Chi",Mente-Cuerpo,"Cancha Exterior","Nerea Larrañaga","Sábado, Domingo",10:00,90,25
+14,"Body Pump",Fuerza,Gimnasio,"Iker Aguirre","Lunes, Miércoles, Viernes",18:00,60,20
+15,"Defensa Personal",Mixto,"Cancha Interior","Iker Aguirre","Martes, Jueves",19:00,90,15

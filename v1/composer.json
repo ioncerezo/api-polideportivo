@@ -1,0 +1,10 @@
+{
+    "name": "ioncerezo/dwes03-te2",
+    "description": "Proyecto de API de poliderpotivi",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Core\\": "core/"
+        }
+    }
+}

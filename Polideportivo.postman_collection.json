@@ -1,0 +1,846 @@
+{
+  "info": {
+    "_postman_id": "560e1ebc-ed03-4e98-89da-674db4655539",
+    "name": "Polideportivo",
+    "description": "# API de Gestión de Polideportivo  \n  \nEsta colección contiene las consultas HTTP necesarias para interactuar con la API del Polideportivo. Permite realizar las operaciones **CRUD** (Crear, Leer, Actualizar y Borrar) sobre las actividades deportivas.  \n  \n## Configuración Previa  \nPara usar esta colección, asegúrate de tener definida la variable de entorno o de colección:  \n- base_url: La ruta raíz de tu proyecto en el servidor local (ej. \\`http://localhost/cerezo_valero_ion_DWES03_TE2/v1/public\\`). \n- modifica el nombre del directorio raiz: Si el directorio no es 'cerezo_valero_ion_DWES03_TE2', cambialo. \n  \n##  Operaciones Disponibles  \n1\\. **Listar Actividades**: Obtiene todas las actividades registradas en el CSV.  \n2\\. **Obtener Actividad**: Busca una actividad concreta por su ID.  \n3\\. **Crear Actividad**: Registra una nueva actividad enviando un JSON.  \n4\\. **Actualizar Actividad**: Modifica los datos de una actividad existente.  \n5\\. **Eliminar Actividad**: Borra una actividad del sistema.EndFragment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "24190938"
+  },
+  "item": [
+    {
+      "name": "Actividades (nativo laravel)",
+      "item": [
+        {
+          "name": "Ruta inválida",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/activities/show",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "show"
+              ]
+            },
+            "description": "Ejemplo de GET que da error al poner una ruta erronea. (Show no existe)\n\n```\n{\n    \"status\": \"error\",\n    \"code\": 404,\n    \"message\": \"Ruta no encontrada: /public/activities/show\"\n}\n\n ```"
+          },
+          "response": []
+        },
+        {
+          "name": "Get data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "description": "Esta solicitud GET obtiene una lista de todas las actividades deportivas disponibles en el sistema del polideportivo.\n\n**Caso de uso:** Al pulsar enviar debería devolver la información de todas las actividades disponibles en la case de datos sql."
+          },
+          "response": []
+        },
+        {
+          "name": "Get data by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "1"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get data by id (error 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/activities/400",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "400"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Post data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Escalada\",\n  \"tipoDeActividad\": \"Fuerza\",\n  \"complejo\": \"Rocodromo\",\n  \"profesorId\": 3,\n  \"diasDeLaSemana\": [\n    \"Miércoles\",\n    \"Viernes\"\n  ],\n  \"horaInicio\": \"20:00\",\n  \"plazas\": 45,\n  \"minutosDuracion\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "description": "Esta solicitud POST crearía una nueva actividad en el sistema del polideportivo.\n\n**Caso de uso:** En este caso, en el cuerpo de la solicitud se recibiría un JSON con campos como `nombre`, `tipoDeActividad`, `complejo`, `profesor`, `horaInicio`, etc., que contendrían los datos de la actividad que se quiere guardar."
+          },
+          "response": []
+        },
+        {
+          "name": "Post data (error 500)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities"
+              ]
+            },
+            "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+          },
+          "response": []
+        },
+        {
+          "name": "Update data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful PUT request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Prueba cambio\",\n    \"tipoDeActividad\": \"Prueba\",\n    \"complejo\": \"Put\",\n    \"profesor\": \"Ion Cerezo\",\n    \"diasDeLaSemana\": [\n        \"Miércoles\"\n    ],\n    \"horaInicio\": \"20:00\",\n    \"plazas\": 1,\n    \"minutosDuracion\": 19\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "1"
+              ]
+            },
+            "description": "Esta solicitud PUT actualiza una actividad existente en el polideportivo basándose en su ID.\n\n**Caso de uso:** Si se cambia el valor de id de la actividad que quieres actualizar, editando campos como `nombre` o `plazas` en el cuerpo de la solicitud con los valores nuevos, se modificaría el contenido de esa actividad concreta."
+          },
+          "response": []
+        },
+        {
+          "name": "Update data (error 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful PUT request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Prueba cambio\",\n  \"tipoDeActividad\": \"Prueba\",\n  \"complejo\": \"Put\",\n  \"profesor\": \"Ion Cerezo\",\n  \"diasDeLaSemana\": [\n    \"Miércoles\"\n  ],\n  \"horaInicio\": \"20:00\",\n  \"plazas\": 1,\n  \"minutosDuracion\": 19\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities/40",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "40"
+              ]
+            },
+            "description": "This is a PUT request and it is used to overwrite an existing piece of data. For instance, after you create an entity with a POST request, you may want to modify that later. You can do that using a PUT request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).\n\nA successful PUT request typically returns a `200 OK`, `201 Created`, or `204 No Content` response code."
+          },
+          "response": []
+        },
+        {
+          "name": "Update data (500)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful PUT request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities/update/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "update",
+                "1"
+              ]
+            },
+            "description": "This is a PUT request and it is used to overwrite an existing piece of data. For instance, after you create an entity with a POST request, you may want to modify that later. You can do that using a PUT request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).\n\nA successful PUT request typically returns a `200 OK`, `201 Created`, or `204 No Content` response code."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful DELETE request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 202, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "1"
+              ]
+            },
+            "description": "Esta solicitud DELETE elimina una actividad específica del sistema por su ID.\n\n**Caso de uso:** Si se cambia el valor de id de la actividad que quieres eliminar, esta se eliminaría del archivo de datos al recibir y procesar la solicitud."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete data (error 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful DELETE request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 202, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/activities/200",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "activities",
+                "200"
+              ]
+            },
+            "description": "This is a DELETE request, and it is used to delete data that was previously created via a POST request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).\n\nA successful DELETE request typically returns a `200 OK`, `202 Accepted`, or `204 No Content` response code."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profesores (microservicio)",
+      "item": [
+        {
+          "name": "Get data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profesores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores"
+              ]
+            },
+            "description": "Esta solicitud GET obtiene una lista de todas las actividades deportivas disponibles en el sistema del polideportivo.\n\n**Caso de uso:** Al pulsar enviar debería devolver la información de todas las actividades disponibles en la case de datos sql."
+          },
+          "response": []
+        },
+        {
+          "name": "Get data by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profesores/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores",
+                "1"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Get data by id (error 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profesores/400",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores",
+                "400"
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "Post data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 8,\n    \"nombre\": \"Ion Cerezo\",\n    \"especialidad\": \"Cardio\",\n    \"email\": \"ioncerezov@polideportivo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/profesores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores"
+              ]
+            },
+            "description": "Esta solicitud POST crearía una nueva actividad en el sistema del polideportivo.\n\n**Caso de uso:** En este caso, en el cuerpo de la solicitud se recibiría un JSON con campos como `nombre`, `tipoDeActividad`, `complejo`, `profesor`, `horaInicio`, etc., que contendrían los datos de la actividad que se quiere guardar."
+          },
+          "response": []
+        },
+        {
+          "name": "Post data (error 500) Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 8,\r\n    \"nombre\": \"Ion Cerezo \",\r\n    \"email\": \"ioncerezoas@polideportivo.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/profesores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores"
+              ]
+            },
+            "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+          },
+          "response": []
+        },
+        {
+          "name": "Update data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful PUT request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"id\": 5,\n    \"nombre\": \"Ion Cerezo\",\n    \"especialidad\": \"Relajacion\",\n    \"email\": \"ioncerezo@polideportivo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/profesores/5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores",
+                "5"
+              ]
+            },
+            "description": "Esta solicitud PUT actualiza una actividad existente en el polideportivo basándose en su ID.\n\n**Caso de uso:** Si se cambia el valor de id de la actividad que quieres actualizar, editando campos como `nombre` o `plazas` en el cuerpo de la solicitud con los valores nuevos, se modificaría el contenido de esa actividad concreta."
+          },
+          "response": []
+        },
+        {
+          "name": "Update data (error 404) Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful PUT request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Prueba cambio\",\n  \"tipoDeActividad\": \"Prueba\",\n  \"complejo\": \"Put\",\n  \"profesor\": \"Ion Cerezo\",\n  \"diasDeLaSemana\": [\n    \"Miércoles\"\n  ],\n  \"horaInicio\": \"20:00\",\n  \"plazas\": 1,\n  \"minutosDuracion\": 19\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/profesores/40",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores",
+                "40"
+              ]
+            },
+            "description": "This is a PUT request and it is used to overwrite an existing piece of data. For instance, after you create an entity with a POST request, you may want to modify that later. You can do that using a PUT request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).\n\nA successful PUT request typically returns a `200 OK`, `201 Created`, or `204 No Content` response code."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete data Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful DELETE request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 202, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/profesores/5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores",
+                "5"
+              ]
+            },
+            "description": "Esta solicitud DELETE elimina una actividad específica del sistema por su ID.\n\n**Caso de uso:** Si se cambia el valor de id de la actividad que quieres eliminar, esta se eliminaría del archivo de datos al recibir y procesar la solicitud."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete data (error 404) Copy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful DELETE request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 202, 204]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/profesores/200",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profesores",
+                "200"
+              ]
+            },
+            "description": "This is a DELETE request, and it is used to delete data that was previously created via a POST request. You typically identify the entity being updated by including an identifier in the URL (eg. `id=1`).\n\nA successful DELETE request typically returns a `200 OK`, `202 Accepted`, or `204 No Content` response code."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://template.postman-echo.com"
+    }
+  ]
+}
