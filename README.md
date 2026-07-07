@@ -1,99 +1,64 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/RZUVJhIa)
+# API de Gestión para Polideportivo
+Este repositorio contiene el código de un proyecto para DWES donde he desarrollado una API para gestionar las actividades y los profesores de un polideportivo.
+El proyecto no es una sola aplicación estática, sino que lo he ido evolucionando y refactorizando en distintas fases para mejorar la arquitectura. Por eso está dividido en varias carpetas:
+- **v1 y v2:** Versiones iniciales del proyecto desarrolladas en PHP nativo, donde se sentaron las bases de la lógica de negocio y la conexión a datos.
+- **v3 y v4:** Evolución de la API, dando el salto al framework Laravel, mejorando la estructura, el enrutamiento y la seguridad de los endpoints.
+- **microservicio:** Una API independiente creada en Java utilizando Spring Boot, encargada exclusivamente de la gestión de los profesores (profesoresAPI), demostrando un enfoque de arquitectura orientada a microservicios.
+  
+## Recursos adicionales
+Para que sea más fácil levantar y probar el proyecto, en la raíz he incluido:
+Base de datos: El script cerezo_valero_ion_DWES05.sql con la estructura necesaria para que todo funcione.
+Pruebas de la API: El archivo Polideportivo.postman_collection.json listo para importar en Postman y testear los endpoints directamente.
+Esquema: Un diagrama de la estructura en images/arquitectura.png.
 
-# 📘 DWES06 - Tarea de Evaluación
+## Puesta en marcha
 
-## Para iniciar el proyecto
+Como el proyecto consta de varias fases y tecnologías, aquí tienes los pasos para levantar cada parte:
 
-1. **db.session.sql** Para crear las dos bases de datos de mysql.
-2. **Polideportivo.postman_collection.json** coleccion con los endpoints
-3. **./v4/** Carpeta con la API en Laravel
-4. **./microservicio/** Microservicio con spring
+1. Base de datos
 
-## 📝 Descripción general
+Lo primero es montar la base de datos. Importa el archivo cerezo_valero_ion_DWES05.sql en tu gestor de MySQL/MariaDB (puedes usar XAMPP, Docker, Workbench, etc.).
 
-En esta tarea desarrollarás una arquitectura basada en **microservicios**, conectando tu aplicación principal en **Laravel** con un servicio **Spring Boot**.
+Asegúrate de revisar los archivos de configuración de base de datos en cada versión para ajustar el usuario, contraseña y puerto si es necesario.
 
-Este enfoque te permitirá dividir responsabilidades entre servicios independientes, cada uno potencialmente desarrollado con diferentes tecnologías.
+2. Levantar las versiones PHP (v1 y v2)
 
-La arquitectura que vas a desarrollar es una versión simplificada de este esquema:
+Estas versiones son PHP nativo. Puedes moverlas a tu carpeta htdocs si usas XAMPP, o simplemente levantar el servidor integrado de PHP desde la terminal dentro de la carpeta correspondiente:
+```
+php -S localhost:8000 -t public/
+```
 
-![Arquitectura](./images/arquitectura.png)
+3. Levantar las versiones Laravel (v3 y v4)
 
-> La imagen representa la web de un **e-Commerce** con una arquitectura basada en microservicios.
->
-> En este esquema, las distintas funcionalidades de la aplicación se dividen en **servicios independientes** (cada uno con su API) y se consumen desde un [API Gateway](https://www.ibm.com/mx-es/think/topics/api-gateway).
->
-> En el ejemplo, un navegador web accede al sistema a través del API Gateway, que actúa como punto de entrada único. Su función es recibir las solicitudes del cliente y redirigirlas al microservicio correspondiente. Cada microservicio se encarga de una funcionalidad concreta de la aplicación y dispone de su propia base de datos.
->
-> Algunos de los servicios que aparecen en la imagen son:
->
-> - Servicio de **Cuentas**: gestiona la información y las operaciones relacionadas con los usuarios.
-> - Servicio de **Inventario**: controla el stock o disponibilidad de productos.
-> - Servicio de **Carrito**: administra los productos que el usuario añade a la compra.
+Para estas versiones necesitarás tener instalado Composer. Entra en la carpeta v3 o v4 y ejecuta:
+```
+# Instalar dependencias
+composer install
 
-En tu caso, partirás del proyecto realizado en la UD anterior complementándolo con un microservicio en Spring Boot.
+# Copiar el archivo de entorno (y configurar la BD dentro)
+cp .env.example .env
 
-Laravel actuará como aplicación principal y, además, asumirá el papel de API Gateway.
+# Generar la key de la aplicación
+php artisan key:generate
 
-De esta manera:
+# Levantar el servidor
+php artisan serve
+```
 
-- Laravel:
-  - Centralizará todas las solicitudes como punto de entrada único.
-  - Resolverá las operaciones que formen parte de la lógica ya desarrollada en Laravel (el CRUD que ya tienes programado).
-  - Delegará en el microservicio las peticiones relativas a la nueva funcionalidad.
+4. Levantar el microservicio (Spring Boot)
 
-- Spring Boot
-  - Procesará la solicitud que reciba de Laravel.
+Para levantar la API de profesores hecha en Java, ve a la carpeta microservicio/profesoresAPI. No necesitas tener Maven instalado porque incluye el wrapper (mvnw). Solo necesitas tener Java instalado.
 
-- El formato de intercambio de datos será JSON
+En Linux/Mac:
+```
+./mvnw spring-boot:run
 
-## 🎯 Objetivos de aprendizaje
+```
+En Windows:
+```
+mvnw.cmd spring-boot:run
+```
 
-- Comprender los fundamentos de una arquitectura de microservicios y su integración con una aplicación web.
-- Identificar una funcionalidad adecuada para desacoplarla de la aplicación principal e implementarla como microservicio.
-- Diseñar un microservicio REST en Java con arquitectura MVC, definiendo su estructura, endpoints y responsabilidad dentro del sistema.
-- Desarrollar el microservicio REST para que responda correctamente a las peticiones realizadas desde la aplicación Laravel.
-- Integrar el microservicio con la aplicación Laravel mediante comunicación HTTP entre ambos sistemas.
-- Evaluar el funcionamiento de la integración verificando que las peticiones, respuestas y flujo de datos se realizan correctamente.
+5. Probar la API
 
-## 🛠️ Ejercicios
-
-### Ejercicio 1: Desarrollo del microservicio
-
-**Objetivo**: Implementar un microservicio utilizando Spring Boot, que implemente al menos un endpoint y devuelva el resultado de la consulta. Este servicio debe ser de tipo [dummy](https://binariocero.com/que-es-un-servidor-dummy-y-para-que-sirve). Es decir, no tiene que tener lógica ni persistencia real de datos, se limitará a devolver respuestas predefinidas.
-
-**Requisitos**:
-
-- Definir la temática del servicio (libre).
-
-- Crear un proyecto en Java con Spring Boot.
-
-- Crear al menos un controlador y un modelo de datos.
-
-- Definir al menos un endpoint.
-
-- Definir la estructura de respuesta con un mensaje predefinido con la estructura trabajada en UDs anteriores.
-
-### Ejercicio 2: Conexión desde Laravel al microservicio
-
-**Objetivo**: Conectar la aplicación Laravel con el microservicio Java y devolver el resultado de la consulta.
-
-**Requisitos:**
-
-- Utilizar el cliente HTTP de Laravel para realizar las consultas al microservicio.
-
-- Redirigir la respuesta del microservicio al cliente web.
-
-- Gestionar errores de conexión o respuestas incorrectas del microservicio.
-
-### Ejercicio 3: Funcionalidad Extra
-
-**Objetivo**: Desarrollar la lógica y la persistencia de datos para la funcionalidad definida.
-
-**Requisitos:**
-
-- Añadir persistencia de datos para almacenar lo que solicite el cliente.
-
-- Implementar validaciones en los controladores.
-
-- Implementar gestión de errores en los controladores
+Abre Postman, importa la colección Polideportivo.postman_collection.json que está en la raíz del repositorio, y ya tendrás todas las peticiones listas para disparar contra los diferentes endpoints.
